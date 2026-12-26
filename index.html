@@ -1,0 +1,1462 @@
+<div id="am-delivery">
+<style>
+#am-delivery{direction:rtl;font-family:Tahoma,Arial,sans-serif;max-width:1100px;margin:20px auto;color:#f5e9c9;background:#101010;padding:12px;border-radius:20px}
+#am-delivery *{box-sizing:border-box}
+#am-delivery .hero{background:linear-gradient(135deg,#050505,#242016,#080808);color:#e8c66b;padding:27px;border:1px solid #b99745;border-radius:18px;text-align:center;box-shadow:0 5px 22px #000}
+#am-delivery .hero h1{color:#f2d47e;letter-spacing:1px}
+#am-delivery .panel{background:linear-gradient(145deg,#1c1c1c,#111);border:1px solid #6e592b;border-radius:15px;padding:17px;margin:13px 0;box-shadow:0 4px 18px #0008;color:#f5e9c9}
+#am-delivery input,#am-delivery select{width:100%;padding:12px;border:1px solid #8c7136;border-radius:9px;margin:6px 0;font-size:15px;background:#080808;color:#f5e9c9}
+#am-delivery input::placeholder{color:#a99a75}
+#am-delivery button{width:100%;padding:12px;border:1px solid #c5a34e;border-radius:9px;background:linear-gradient(135deg,#d8b75e,#9c792d);color:#17130a;font-weight:bold;margin:6px 0;cursor:pointer}
+#am-delivery button:disabled{opacity:.5}
+#am-delivery .secondary{background:#29251a;color:#e9cb79;border-color:#8b7139}
+#am-delivery .danger{background:#6f1717;color:white;border-color:#a33}
+#am-delivery .hidden{display:none!important}
+#am-delivery .error{background:#3a1515;color:#ffbaba;padding:10px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+#am-delivery .success{background:#1d3427;color:#c4edce;padding:10px;border-radius:8px}
+#am-delivery .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:12px 0}
+#am-delivery .stat{background:linear-gradient(145deg,#282316,#171717);border:1px solid #806a37;padding:13px;border-radius:12px;text-align:center;color:#e9d18b}
+#am-delivery .stat strong{display:block;font-size:23px;margin-top:7px;color:#f4d57e}
+#am-delivery .order{border:1px solid #806a37;border-radius:12px;padding:13px;margin:12px 0;background:#191919;color:#f5e9c9}
+#am-delivery .order.closed{background:#24221d}
+#am-delivery .order.status-delivered{background:#1d3024!important;border:2px solid #b89a4b}
+#am-delivery .order.status-in_delivery{background:#191919!important;border:2px solid #806a37}
+#am-delivery .order.status-new{background:#191919!important}
+#am-delivery .order.status-other{background:#301c1c!important;border:2px solid #9c4d42}
+#am-delivery .muted{font-size:12px;color:#b8aa83}
+#am-delivery .green{color:#e8c66b;font-weight:bold}
+#am-delivery .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#am-delivery h2,#am-delivery h3{margin-top:0;color:#e8c66b}
+#am-delivery .courier-card{border:1px solid #705c31;padding:12px;border-radius:10px;margin:9px 0;background:#181818}
+#am-delivery .amount-box{background:#282316;border:1px solid #705c31;padding:10px;border-radius:9px;margin:8px 0;color:#f0d78d}
+#am-delivery .company-card{border:1px solid #806a37;padding:14px;border-radius:12px;margin:12px 0;background:#191919}
+#am-delivery .company-card p{margin:8px 0}
+#am-delivery .contact-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+#am-delivery .contact-actions button{margin:0;padding:10px 4px;font-size:12px}
+#am-delivery .call-btn{background:#b99a4c!important;color:#111!important}
+#am-delivery .wa-btn{background:#237b4c!important;color:white!important;border-color:#237b4c!important}
+#am-delivery .sms-btn{background:#315b9a!important;color:white!important;border-color:#315b9a!important}
+#am-delivery .courier-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:10px 0}
+#am-delivery .courier-stats div{background:#282316;border:1px solid #66552f;padding:10px;border-radius:8px;text-align:center;font-size:13px;color:#e9d18b}
+#am-delivery .courier-stats strong{display:block;font-size:19px;margin-top:5px;color:#f4d57e}
+#am-delivery .click-stat{cursor:pointer;border:1px solid #b89a4b}
+#am-delivery .click-stat:active{transform:scale(.98)}
+#am-delivery .salary-box{background:linear-gradient(145deg,#292316,#171717);border:2px solid #c09d4b;padding:15px;border-radius:12px;margin:10px 0;text-align:center;color:#e8c66b}
+#am-delivery .salary-box strong{display:block;font-size:25px;margin-top:8px;color:#f4d57e}
+@media(max-width:520px){#am-delivery{padding:7px}#am-delivery .row2{grid-template-columns:1fr}#am-delivery .stats{grid-template-columns:repeat(2,1fr)}}
+  /* تصغير كروت الطلبات وإظهار التفاصيل عند الضغط */
+#am-delivery .order-content{
+  max-height:155px;
+  overflow:hidden;
+  transition:max-height .25s ease;
+}
+#am-delivery .order-content.expanded{
+  max-height:5000px;
+  overflow:visible;
+}
+#am-delivery .order-toggle{
+  width:100%;
+  margin-top:10px;
+  padding:11px;
+  background:linear-gradient(135deg,#d8b75e,#9c792d);
+  color:#17130a;
+  border:1px solid #f2d47e;
+  border-radius:9px;
+  font-weight:bold;
+}
+@media(max-width:520px){
+  #am-delivery .order-content{max-height:145px;}
+  #am-delivery .order-content.expanded{max-height:5000px;}
+}
+  /* تصميم المندوب للموبايل - A&M Delivery */
+  /* صفحات الأوردرات المغلقة وقرى اليوم */
+#am-delivery .village-card,
+#am-delivery .closed-summary{
+  background:linear-gradient(145deg,#282316,#171717);
+  border:1px solid #806a37;
+  border-radius:12px;
+  padding:14px;
+  margin:10px 0;
+  color:#f5e9c9;
+}
+#am-delivery .village-card{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+#am-delivery .village-card strong{
+  color:#f4d57e;
+  font-size:21px;
+}
+#am-delivery .village-empty{
+  text-align:center;
+  padding:20px;
+  color:#b8aa83;
+}
+#am-delivery .courier-nav {
+  display: grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap: 7px;
+  margin: 12px 0;
+  padding: 7px;
+  background: #171717;
+  border: 1px solid #806b3c;
+  border-radius: 14px;
+  position: sticky;
+  top: 5px;
+  z-index: 50;
+  direction: rtl;
+}
+
+#am-delivery .courier-nav button {
+  margin: 0;
+  min-width: 0;
+  padding: 13px 3px;
+  border-radius: 10px;
+  background: #29251c;
+  color: #e5ca80;
+  border: 1px solid #66552f;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+#am-delivery .courier-nav button.active {
+  background: linear-gradient(135deg, #efd58a, #a8873e);
+  color: #17130a;
+  border-color: #f5df9e;
+}
+
+#am-delivery .courier-page {
+  width: 100%;
+  min-width: 0;
+  margin-top: 12px;
+}
+
+#am-delivery .courier-page-title {
+  color: #efd58a;
+  text-align: center;
+  margin: 12px 0;
+}
+
+#am-delivery .courier-profile {
+  background: #211e18;
+  border: 1px solid #806b3c;
+  padding: 16px;
+  border-radius: 14px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+#am-delivery .courier-profile .profile-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #d5b45d;
+  color: #17130a;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+#am-delivery .courier-page .stats {
+  margin-top: 10px;
+}
+
+#am-delivery .courier-page .stat {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#am-delivery .courier-page .stat strong {
+  font-size: 19px;
+}
+
+#am-delivery #ordersPanel,
+#am-delivery .courier-page {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+  #am-delivery .courier-nav button {
+    font-size: 12px;
+    padding: 12px 2px;
+  }
+
+  #am-delivery .courier-page {
+    padding: 0;
+  }
+
+  #am-delivery input,
+  #am-delivery select,
+  #am-delivery textarea {
+    max-width: 100%;
+    font-size: 16px;
+  }
+}
+</style>
+
+<div class="hero">
+ <h1>A&M DELIVERY</h1>
+ <p>نظام إدارة الشحن والتوصيل</p>
+ <p class="muted">BLACK &amp; GOLD EDITION</p>
+</div>
+
+<div id="loginBox" class="panel">
+ <h2>تسجيل الدخول</h2>
+ <p>المدير بالبريد الإلكتروني أو المندوب بالبريد المسجل.</p>
+ <input id="amIdentity" placeholder="البريد الإلكتروني">
+ <input id="amPassword" type="password" placeholder="كلمة المرور">
+ <button id="amLogin">دخول النظام</button>
+ <div id="loginError"></div>
+</div>
+
+<div id="dashboard" class="hidden">
+ <div class="panel">
+  <h2 id="welcome">لوحة التحكم</h2>
+  <p id="userInfo"></p>
+  <button id="amLogout" class="secondary">تسجيل الخروج</button>
+ </div>
+<div id="courierNav" class="courier-nav hidden">
+  <button type="button" data-page="home" class="active">🏠 الرئيسية</button>
+  <button type="button" data-page="orders">📦 طلباتي</button>
+  <button type="button" data-page="closed">🔒 المغلقة</button>
+  <button type="button" data-page="villages">🏘️ قرى اليوم</button>
+  <button type="button" data-page="account">👤 حسابي</button>
+</div>
+
+<div id="courierHome" class="courier-page hidden">
+  <h3 class="courier-page-title">الرئيسية</h3>
+  <p class="muted">ملخص شغلك وحساباتك الحالية</p>
+</div>
+
+<div id="courierOrders" class="courier-page hidden">
+  <h3 class="courier-page-title">طلباتي</h3>
+  <p class="muted">تابع طلباتك وطلبات التوصيل</p>
+</div>
+
+<div id="courierAccount" class="courier-page hidden">
+  <h3 class="courier-page-title">حسابي</h3>
+  <div id="courierProfile" class="courier-profile"></div>
+</div>
+  <div id="courierClosed" class="courier-page hidden">
+  <h3 class="courier-page-title">🔒 الأوردرات المغلقة</h3>
+  <div id="closedSummary" class="closed-summary">
+    الأوردرات التي تم إغلاقها
+  </div>
+</div>
+
+<div id="courierVillages" class="courier-page hidden">
+  <h3 class="courier-page-title">🏘️ قرى اليوم</h3>
+  <div id="courierVillagesList"></div>
+</div>
+
+ <div id="courierSalaryPanel" class="panel hidden">
+  <h3>رصيد عمولاتك / مرتبك الحالي</h3>
+  <div class="salary-box">الرصيد المحفوظ المستحق لك<strong id="mySalary">0 ج</strong></div>
+  <p class="muted">رصيدك محفوظ بصورة مستقلة عن الأوردرات. حذف الأوردر لا يخصم منه.</p>
+ </div>
+
+ <div class="stats">
+  <div class="stat">كل الطلبات<strong id="total">0</strong></div>
+  <div class="stat">تم التسليم بالكامل<strong id="delivered">0</strong></div>
+  <div class="stat">شحنات المرتجع<strong id="returnedCount">0</strong></div>
+  <div class="stat">إجمالي التوريد<strong id="supply">0 ج</strong></div>
+  <div class="stat">إجمالي المستحق المتبقي<strong id="expectedSupply">0 ج</strong></div>
+  <div class="stat">عمولة المناديب الحالية<strong id="commissionTotal">0 ج</strong></div>
+  <div class="stat" id="managerCommissionStat">عمولتك كمدير<strong id="managerCommission">0 ج</strong></div>
+ </div>
+
+ <div id="companySection" class="panel hidden">
+  <h3>حسابات الشركات والتوريدات</h3>
+  <p class="muted">الأرصدة المحفوظة لا تتأثر بحذف الأوردرات العادي.</p>
+  <div id="companyAccounts">جاري تحميل الحسابات...</div>
+  <div id="companyMessage"></div>
+ </div>
+
+ <div id="addSection" class="panel hidden">
+  <h3>إضافة طلب جديد</h3>
+  <input id="customer" placeholder="اسم العميل">
+  <div class="row2">
+   <input id="phone" type="tel" placeholder="رقم الهاتف الأول">
+   <input id="phone2" type="tel" placeholder="رقم الهاتف الثاني">
+  </div>
+  <input id="address" placeholder="العنوان">
+  <label>الشركة التابع لها الأوردر</label>
+  <select id="companySelect">
+   <option value="">اختر الشركة</option>
+   <option value="nesr">عبدالسلام - 30 جنيه</option>
+   <option value="light">لايت - 30 جنيه</option>
+   <option value="molok">ملوك - 25 جنيه</option>
+   <option value="barq">برق - 28 جنيه</option>
+  </select>
+  <div class="amount-box">
+   سعر الأوردر للشركة: <strong id="companyRatePreview">0 ج</strong><br>
+   عمولتك بعد خصم 15 جنيه للمندوب: <strong id="managerRatePreview">0 ج</strong>
+  </div>
+  <label>مبلغ الأوردر</label>
+  <input id="amount" type="number" min="0" placeholder="مبلغ الأوردر">
+  <div class="row2">
+   <div><label>مبلغ الشحن</label><input id="shippingFee" type="number" min="0" placeholder="مبلغ الشحن"></div>
+   <div><label>مبالغ إضافية</label><input id="extraAmount" type="number" min="0" placeholder="مبالغ إضافية"></div>
+  </div>
+  <div class="amount-box">إجمالي المبلغ المطلوب من العميل: <strong id="newOrderTotal">0 ج</strong></div>
+  <label>اختيار المندوب</label>
+  <select id="courierSelect"><option value="">تحميل المناديب...</option></select>
+  <button id="addOrder">حفظ الطلب</button>
+  <div id="addMessage"></div>
+ </div>
+
+ <div id="courierManagement" class="panel hidden">
+  <h3>إضافة مندوب جديد</h3>
+  <input id="newCourierName" placeholder="اسم المندوب">
+  <input id="newCourierPhone" type="tel" placeholder="رقم هاتف المندوب">
+  <input id="newCourierEmail" type="email" placeholder="البريد الإلكتروني المسجل في Firebase">
+  <input id="newCourierUid" placeholder="UID حساب المندوب في Firebase">
+  <button id="saveCourier">حفظ المندوب</button>
+  <div id="courierMessage"></div>
+  <p class="muted">يجب إنشاء حساب المندوب أولًا في Firebase Authentication.</p>
+ </div>
+
+ <div id="managerAccounts" class="panel hidden">
+  <h3>حسابات المناديب وإحصائياتهم</h3>
+  <p class="muted">اضغط على أي إحصائية لعرض أوردرات الحالة المحددة.</p>
+  <div id="courierAccounts">جاري تحميل الحسابات...</div>
+ </div>
+
+ <div id="orderFilterPanel" class="panel hidden">
+  <h3 id="orderFilterTitle">أوردرات المندوب</h3>
+  <button class="secondary" id="clearOrderFilter">عرض كل الطلبات</button>
+ </div>
+
+ <div class="panel" id="ordersPanel">
+  <h3>قائمة الطلبات</h3>
+  <input id="searchOrders" placeholder="ابحث باسم العميل أو رقم الهاتف أو العنوان">
+  <div id="orders">في انتظار تحميل الطلبات...</div>
+ </div>
+</div>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {getFirestore,collection,addDoc,query,where,onSnapshot,updateDoc,deleteDoc,doc,serverTimestamp,getDocs,writeBatch,getDoc,setDoc,runTransaction} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyCiFAsBBVJuTmbPuH_jJwV5NRXI4jFfy4E",
+ authDomain:"pure-water-59118.firebaseapp.com",
+ projectId:"pure-water-59118",
+ storageBucket:"pure-water-59118.firebasestorage.app",
+ messagingSenderId:"1011812962379",
+ appId:"1:101181296237:web:db691a1e23118269877dce",
+ measurementId:"G-20DQQPJ34Z"
+};
+
+const ADMIN_UID="xQh9Vr4QyThBpqUP9av56yEe2rz2";
+const ADMIN_EMAIL="nasirmisrn@gamil.com";
+const COMMISSION_PER_ORDER=15;
+
+const companies={
+ nesr:{name:"عبدالسلام",rate:30},
+ light:{name:"لايت",rate:30},
+ molok:{name:"ملوك",rate:25},
+ barq:{name:"برق",rate:28}
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const el=id=>document.getElementById(id);
+
+let currentUser=null,isAdmin=false;
+let stopOrders=null,stopCouriers=null,stopSettlements=null;
+let stopCompanyBalances=null,stopCourierBalances=null;
+let allOrders=[],allCouriers=[],allSettlements=[];
+let companyBalances={},courierBalances={};
+let selectedCourierFilter=null;
+  /* تنظيم واجهة المندوب */
+let courierLayoutMarkers={};
+
+function moveCourierElement(element,target,key){
+  if(!element||!target)return;
+
+  if(!courierLayoutMarkers[key]){
+    const marker=document.createComment("courier-"+key);
+    element.parentNode.insertBefore(marker,element);
+    courierLayoutMarkers[key]=marker;
+  }
+
+  target.appendChild(element);
+}
+
+function restoreCourierLayout(){
+  Object.entries(courierLayoutMarkers).forEach(([key,marker])=>{
+    const element={
+      stats:document.querySelector("#am-delivery .stats"),
+      salary:el("courierSalaryPanel"),
+      filter:el("orderFilterPanel"),
+      orders:el("ordersPanel")
+    }[key];
+
+    if(element&&marker.parentNode){
+      marker.parentNode.insertBefore(element,marker);
+      marker.remove();
+    }
+  });
+
+  courierLayoutMarkers={};
+
+  ["courierNav","courierHome","courierOrders","courierClosed","courierVillages","courierAccount"]
+    .forEach(id=>el(id)?.classList.add("hidden"));
+}
+
+let courierPageMode = "open";
+
+function showCourierPage(page){
+  const pages = {
+    home: "courierHome",
+    orders: "courierOrders",
+    closed: "courierClosed",
+    villages: "courierVillages",
+    account: "courierAccount"
+  };
+
+  Object.values(pages).forEach(id => {
+    const p = document.getElementById(id);
+    if(p) p.classList.add("hidden");
+  });
+
+  const target = document.getElementById(pages[page]);
+  if(target) target.classList.remove("hidden");
+
+  document.querySelectorAll("#courierNav button").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.page === page);
+  });
+
+  if(page === "orders"){
+    courierPageMode = "open";
+    const panel = document.getElementById("ordersPanel");
+    if(panel) document.getElementById("courierOrders").appendChild(panel);
+    renderOrders();
+  }
+
+  if(page === "closed"){
+    courierPageMode = "closed";
+    const panel = document.getElementById("ordersPanel");
+    if(panel) document.getElementById("courierClosed").appendChild(panel);
+    renderOrders();
+  }
+
+  if(page === "home") renderStats();
+
+  if(page === "villages") renderCourierVillages();
+}
+  function renderCourierVillages(){
+  const container = document.getElementById("courierVillagesList");
+  if(!container) return;
+
+  container.innerHTML = "";
+
+  const now = new Date();
+  const villages = {};
+
+  allOrders.forEach(o => {
+    const created = o.createdAt?.toDate
+      ? o.createdAt.toDate()
+      : o.createdAt?.seconds
+        ? new Date(o.createdAt.seconds * 1000)
+        : null;
+
+    if(!created) return;
+
+    const sameDay =
+      created.getDate() === now.getDate() &&
+      created.getMonth() === now.getMonth() &&
+      created.getFullYear() === now.getFullYear();
+
+    const closed =
+      o.closed === true ||
+      closedStatuses.includes(o.status || "new");
+
+    if(!sameDay || closed) return;
+
+    const address = String(o.address || "");
+    const match = address.match(/قرية\s*[:：-]?\s*/);
+
+    if(!match) return;
+
+    let village = address.slice(match.index + match[0].length);
+
+    village = village.split(/[-،,\/\n\r]/)[0];
+    village = village.split(/\s+(?=شارع|عزبة|نجع|بجوار|أمام|خلف|منزل|حارة|طريق|مركز|محافظة)/)[0];
+    village = village.trim().replace(/\s+/g," ");
+
+    if(!village) return;
+
+    villages[village] = (villages[village] || 0) + 1;
+  });
+
+  const names = Object.keys(villages);
+
+  if(names.length === 0){
+    container.innerHTML =
+      '<div class="village-empty">لا توجد أوردرات مفتوحة اليوم في القرى</div>';
+    return;
+  }
+
+  names.sort((a,b) => a.localeCompare(b,"ar"));
+
+  names.forEach(name => {
+    const card = document.createElement("div");
+    card.className = "village-card";
+
+    const title = document.createElement("span");
+    title.textContent = "🏘️ قرية " + name;
+
+    const count = document.createElement("strong");
+    count.textContent = villages[name] + " أوردر";
+
+    card.appendChild(title);
+    card.appendChild(count);
+    container.appendChild(card);
+  });
+}
+
+function setupCourierInterface(){
+  if(isAdmin){
+    restoreCourierLayout();
+    return;
+  }
+
+  el("courierNav").classList.remove("hidden");
+
+  moveCourierElement(
+    document.querySelector("#am-delivery .stats"),
+    el("courierHome"),"stats"
+  );
+
+  moveCourierElement(
+    el("courierSalaryPanel"),
+    el("courierAccount"),"salary"
+  );
+
+  moveCourierElement(
+    el("orderFilterPanel"),
+    el("courierOrders"),"filter"
+  );
+
+  moveCourierElement(
+    el("ordersPanel"),
+    el("courierOrders"),"orders"
+  );
+
+  const profile=el("courierProfile");
+  profile.innerHTML="";
+
+  const icon=document.createElement("div");
+  icon.className="profile-icon";
+  icon.textContent="م";
+
+  const name=document.createElement("h3");
+  name.textContent="حساب المندوب";
+
+  const email=document.createElement("p");
+  email.textContent="البريد الإلكتروني: "+(currentUser.email||"غير مسجل");
+
+  const state=document.createElement("p");
+  state.textContent="حالة الحساب: نشط";
+
+  profile.append(icon,name,email,state);
+
+  showCourierPage("home");
+}
+
+document.querySelectorAll("#courierNav button").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    showCourierPage(btn.dataset.page);
+  });
+});
+let ordersLoaded=false,couriersLoaded=false,settlementsLoaded=false;
+let migrationRunning=false,migrationDone=false;
+
+const statuses=[
+ ["new","طلب جديد"],["in_delivery","قيد التوصيل"],
+ ["delivered","تم التسليم بالكامل"],["partial","تسليم جزئي"],
+ ["refused_no_payment","رفض ورفض"],["refused","رفض مع دفع"],
+ ["escaped","تهرب بعد التنسيق والذهاب"],["returned","مؤجل"],
+ ["cancelled","ملغي"],["not_ordered","العميل مطلبش"],
+ ["no_answer","عدم رد"],["closed","مغلق"]
+];
+
+const commissionStatuses=["delivered","partial","refused_no_payment","refused","escaped"];
+const closedStatuses=["delivered","partial","refused_no_payment","refused","escaped","returned","cancelled","not_ordered","no_answer","closed"];
+const returnStatuses=["partial","refused_no_payment","refused","escaped","returned","cancelled","not_ordered","no_answer","closed"];
+
+const money=n=>(Number(n)||0).toLocaleString("en-US")+" ج";
+const statusLabel=s=>(statuses.find(x=>x[0]===s)||[])[1]||"غير محدد";
+const normalizePhone=p=>String(p||"").replace(/[^\d]/g,"");
+const companyName=id=>companies[id]?.name||"غير محددة";
+const companyRate=id=>Number(companies[id]?.rate)||0;
+const expectedAmount=o=>(Number(o.amount)||0)+(Number(o.shippingFee)||0)+(Number(o.extraAmount)||0);
+const remainingAmount=o=>Math.max(0,expectedAmount(o)-(Number(o.collectedAmount)||0));
+const isReturnStatus=s=>returnStatuses.includes(s);
+const isCommissionStatus=s=>commissionStatuses.includes(s);
+const commissionFor=(o,s=o.status)=>isCommissionStatus(s)?COMMISSION_PER_ORDER:0;
+const managerCommissionFor=(o,s=o.status)=>{
+ if(!isCommissionStatus(s))return 0;
+ const rate=Number(o.companyRate)||companyRate(o.companyId);
+ return Math.max(0,rate-COMMISSION_PER_ORDER);
+};
+
+function message(id,text,type="error"){
+ const node=el(id);if(!node)return;
+ node.className=type;node.textContent=text;
+}
+function updateNewOrderTotal(){
+ const total=(Number(el("amount").value)||0)+(Number(el("shippingFee").value)||0)+(Number(el("extraAmount").value)||0);
+ el("newOrderTotal").textContent=money(total);
+}
+function updateCompanyPreview(){
+ const id=el("companySelect").value;
+ el("companyRatePreview").textContent=money(companyRate(id));
+ el("managerRatePreview").textContent=money(Math.max(0,companyRate(id)-COMMISSION_PER_ORDER));
+}
+["amount","shippingFee","extraAmount"].forEach(id=>el(id).addEventListener("input",updateNewOrderTotal));
+el("companySelect").addEventListener("change",updateCompanyPreview);
+
+function stopAllListeners(){
+ [stopOrders,stopCouriers,stopSettlements,stopCompanyBalances,stopCourierBalances].forEach(fn=>{if(typeof fn==="function")fn();});
+ stopOrders=stopCouriers=stopSettlements=stopCompanyBalances=stopCourierBalances=null;
+}
+
+/* ترحيل الأرصدة القديمة مرة واحدة */
+async function migrateBalancesOnce(){
+ if(!isAdmin||migrationDone||migrationRunning||!ordersLoaded||!couriersLoaded||!settlementsLoaded)return;
+ migrationRunning=true;
+ try{
+  for(const [id,c] of Object.entries(companies)){
+   const ref=doc(db,"companyBalances",id);
+   const snap=await getDoc(ref);
+   const old=snap.exists()?snap.data():{};
+   if(old.initialized!==true){
+    const orders=allOrders.filter(o=>o.companyId===id);
+    const settlements=allSettlements.filter(s=>s.companyId===id);
+    const collected=orders.reduce((sum,o)=>sum+(Number(o.collectedAmount)||0),0);
+    const outstanding=orders.reduce((sum,o)=>sum+remainingAmount(o),0);
+    const remitted=settlements.reduce((sum,s)=>sum+(Number(s.amount)||0),0);
+    const eligible=orders.filter(o=>isCommissionStatus(o.status));
+    await setDoc(ref,{
+     companyId:id,companyName:c.name,orderCount:orders.length,
+     collected,outstanding,remitted,
+     managerCommission:eligible.reduce((sum,o)=>sum+managerCommissionFor(o),0),
+     courierCommission:eligible.length*COMMISSION_PER_ORDER,
+     initialized:true,initializedAt:serverTimestamp()
+    });
+   }
+  }
+  for(const c of allCouriers){
+   if(!c.uid)continue;
+   const ref=doc(db,"courierBalances",c.uid);
+   const snap=await getDoc(ref);
+   if(!snap.exists()){
+    const orders=allOrders.filter(o=>o.courierId===c.uid);
+    const balance=orders.reduce((sum,o)=>sum+commissionFor(o),0);
+    await setDoc(ref,{courierId:c.uid,courierName:c.name||"",balance,initialized:true,initializedAt:serverTimestamp()});
+   }
+  }
+  migrationDone=true;
+ }catch(e){
+  console.error("Balance migration error:",e);
+  message("companyMessage","تعذر تجهيز الأرصدة القديمة: "+(e.code||e.message));
+ }finally{migrationRunning=false;}
+}
+
+function loadCompanyBalances(){
+ if(!isAdmin)return;
+ stopCompanyBalances=onSnapshot(collection(db,"companyBalances"),snap=>{
+  companyBalances={};
+  snap.docs.forEach(d=>companyBalances[d.id]={id:d.id,...d.data()});
+  renderCompanyAccounts();
+ },e=>message("companyMessage","تعذر تحميل أرصدة الشركات: "+e.code));
+}
+function loadCourierBalances(){
+ if(isAdmin){
+  stopCourierBalances=onSnapshot(collection(db,"courierBalances"),snap=>{
+   courierBalances={};
+   snap.docs.forEach(d=>courierBalances[d.id]={id:d.id,...d.data()});
+   renderCourierAccounts();renderStats();
+  },e=>console.error("Courier balances:",e));
+ }else{
+  stopCourierBalances=onSnapshot(doc(db,"courierBalances",currentUser.uid),snap=>{
+   courierBalances={};
+   if(snap.exists())courierBalances[snap.id]={id:snap.id,...snap.data()};
+   renderStats();
+  },e=>console.error("Courier balance:",e));
+ }
+}
+
+el("amLogin").onclick=async()=>{
+ const email=el("amIdentity").value.trim().toLowerCase();
+ const password=el("amPassword").value;
+ if(!email||!password){message("loginError","اكتب البريد الإلكتروني وكلمة المرور.");return;}
+ el("amLogin").disabled=true;el("amLogin").textContent="جاري الدخول...";
+ try{await signInWithEmailAndPassword(auth,email,password);}
+ catch(e){
+  const errors={
+   "auth/invalid-credential":"البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+   "auth/user-not-found":"الحساب غير موجود في Firebase Authentication.",
+   "auth/wrong-password":"كلمة المرور غير صحيحة.",
+   "auth/invalid-email":"صيغة البريد الإلكتروني غير صحيحة.",
+   "auth/too-many-requests":"محاولات كثيرة. حاول لاحقًا.",
+   "auth/network-request-failed":"تحقق من اتصال الإنترنت."
+  };
+  message("loginError",errors[e.code]||("تعذر الدخول: "+(e.code||e.message)));
+ }finally{el("amLogin").disabled=false;el("amLogin").textContent="دخول النظام";}
+};
+el("amLogout").onclick=()=>signOut(auth);
+
+onAuthStateChanged(auth,user=>{
+ stopAllListeners();
+ currentUser=user;
+ allOrders=[];allCouriers=[];allSettlements=[];
+ companyBalances={};courierBalances={};
+ selectedCourierFilter=null;
+ ordersLoaded=false;couriersLoaded=false;settlementsLoaded=false;
+ migrationDone=false;migrationRunning=false;
+ if(!user){
+  isAdmin=false;el("loginBox").classList.remove("hidden");el("dashboard").classList.add("hidden");return;
+ }
+ isAdmin=user.uid===ADMIN_UID||(user.email||"").toLowerCase()===ADMIN_EMAIL.toLowerCase();
+ el("loginBox").classList.add("hidden");el("dashboard").classList.remove("hidden");
+  setupCourierInterface();
+ el("welcome").textContent=isAdmin?"لوحة المدير":"لوحة المندوب";
+ el("userInfo").textContent=isAdmin?"تم تسجيل الدخول بحساب المدير":"حساب مندوب - "+(user.email||user.uid);
+ ["addSection","courierManagement","managerAccounts","companySection"].forEach(id=>el(id).classList.toggle("hidden",!isAdmin));
+ el("managerCommissionStat").classList.toggle("hidden",!isAdmin);
+ el("courierSalaryPanel").classList.toggle("hidden",isAdmin);
+ if(isAdmin){loadCouriers();loadSettlements();loadCompanyBalances();}
+ loadCourierBalances();loadOrders();
+});
+
+function loadCouriers(){
+ stopCouriers=onSnapshot(collection(db,"couriers"),snap=>{
+  allCouriers=snap.docs.map(d=>({id:d.id,...d.data()}));
+  couriersLoaded=true;
+  const select=el("courierSelect");
+  select.innerHTML='<option value="">اختر المندوب</option>';
+  allCouriers.forEach(c=>{
+   if(!c.uid)return;
+   const op=document.createElement("option");op.value=c.uid;
+   op.textContent=(c.name||"مندوب")+" - "+(c.phone||"");select.appendChild(op);
+  });
+  renderCourierAccounts();renderOrders();renderStats();migrateBalancesOnce();
+ },e=>message("courierMessage","تعذر تحميل المناديب: "+e.code));
+}
+
+el("saveCourier").onclick=async()=>{
+ const name=el("newCourierName").value.trim();
+ const phone=normalizePhone(el("newCourierPhone").value);
+ const email=el("newCourierEmail").value.trim().toLowerCase();
+ const uid=el("newCourierUid").value.trim();
+ if(!name||!phone||!email||!uid){message("courierMessage","أكمل جميع البيانات.");return;}
+ if(!/^\S+@\S+\.\S+$/.test(email)){message("courierMessage","اكتب بريدًا إلكترونيًا صحيحًا.");return;}
+ if(allCouriers.some(c=>normalizePhone(c.phone)===phone)){message("courierMessage","رقم الهاتف مسجل بالفعل.");return;}
+ if(allCouriers.some(c=>(c.email||"").toLowerCase()===email)){message("courierMessage","البريد الإلكتروني مسجل بالفعل.");return;}
+ if(allCouriers.some(c=>c.uid===uid)){message("courierMessage","هذا المندوب موجود بالفعل.");return;}
+ try{
+  await addDoc(collection(db,"couriers"),{name,phone,email,uid,createdAt:serverTimestamp()});
+  await setDoc(doc(db,"courierBalances",uid),{courierId:uid,courierName:name,balance:0,initialized:true,createdAt:serverTimestamp()});
+  message("courierMessage","تم حفظ المندوب بنجاح.","success");
+  ["newCourierName","newCourierPhone","newCourierEmail","newCourierUid"].forEach(x=>el(x).value="");
+ }catch(e){message("courierMessage","تعذر الحفظ: "+(e.code||e.message));}
+};
+
+function loadOrders(){
+ const ref=collection(db,"orders");
+ const q=isAdmin?ref:query(ref,where("courierId","==",currentUser.uid));
+ stopOrders=onSnapshot(q,snap=>{
+  allOrders=snap.docs.map(d=>({id:d.id,...d.data()}));
+  ordersLoaded=true;renderOrders();renderStats();renderCourierVillages();
+  if(isAdmin){renderCourierAccounts();renderCompanyAccounts();migrateBalancesOnce();}
+ },e=>{el("orders").textContent="تعذر تحميل الطلبات: "+e.code;});
+}
+function loadSettlements(){
+ stopSettlements=onSnapshot(collection(db,"companySettlements"),snap=>{
+  allSettlements=snap.docs.map(d=>({id:d.id,...d.data()}));
+  settlementsLoaded=true;renderCompanyAccounts();migrateBalancesOnce();
+ },e=>message("companyMessage","تعذر تحميل التوريدات: "+e.code));
+}
+
+/*
+ حفظ الحالة:
+ - المدير يستطيع تعديل الحالة والتحصيل.
+ - المندوب يستطيع تعديل حالة أوردره فقط إذا لم يكن مغلقًا.
+ - المندوب بعد التأكيد يغلق الأوردر نهائيًا.
+ - العمولة مرتبطة بالمندوب الذي استحقها، وليس بالمندوب الحالي فقط.
+*/
+async function saveOrderStatus(o,next,collectedValue,actor="admin"){
+ const orderRef=doc(db,"orders",o.id);
+ await runTransaction(db,async tx=>{
+  const orderSnap=await tx.get(orderRef);
+  if(!orderSnap.exists())throw new Error("ORDER_NOT_FOUND");
+  const old=orderSnap.data();
+
+  if(actor==="courier"){
+   if(isAdmin||old.courierId!==currentUser.uid)throw new Error("NOT_ASSIGNED_TO_YOU");
+   if(old.closed===true||closedStatuses.includes(old.status))throw new Error("ORDER_ALREADY_CLOSED");
+  }else if(!isAdmin){throw new Error("ADMIN_ONLY");}
+
+  const companyId=old.companyId;
+  const companyRef=doc(db,"companyBalances",companyId);
+  const oldCommissionCourierId=old.commissionCourierId||(Number(old.commissionAmount)>0?old.courierId:null);
+  const newCommission=isCommissionStatus(next)?COMMISSION_PER_ORDER:0;
+  const newCommissionCourierId=newCommission>0?old.courierId:null;
+  const oldCommission=Number(old.commissionAmount)||0;
+  const oldManager=Number(old.managerCommissionAmount??managerCommissionFor(old))||0;
+  const newManager=managerCommissionFor(old,next);
+
+  const courierIds=[...new Set([oldCommissionCourierId,newCommissionCourierId].filter(Boolean))];
+  const courierRefs=courierIds.map(uid=>({uid,ref:doc(db,"courierBalances",uid)}));
+
+  const companySnap=await tx.get(companyRef);
+  if(!companySnap.exists())throw new Error("COMPANY_BALANCE_NOT_READY");
+
+  const courierSnaps={};
+  for(const item of courierRefs){
+   const snap=await tx.get(item.ref);
+   if(!snap.exists())throw new Error("COURIER_BALANCE_NOT_READY");
+   courierSnaps[item.uid]=snap.data();
+  }
+
+  const oldCollected=Number(old.collectedAmount)||0;
+  const newCollected=Number(collectedValue)||0;
+  const oldOutstanding=remainingAmount({...old,collectedAmount:oldCollected});
+  const newOutstanding=remainingAmount({...old,collectedAmount:newCollected});
+  const cb=companySnap.data();
+
+  tx.update(orderRef,{
+   status:next,
+   closed:actor==="courier"?true:closedStatuses.includes(next),
+   collectedAmount:newCollected,
+   commissionEarned:newCommission>0,
+   commissionAmount:newCommission,
+   commissionCourierId:newCommissionCourierId,
+   managerCommissionAmount:newManager,
+   updatedAt:serverTimestamp(),
+   ...(actor==="courier"?{courierConfirmedAt:serverTimestamp(),courierConfirmedBy:currentUser.uid}:{})
+  });
+
+  tx.update(companyRef,{
+   collected:(Number(cb.collected)||0)+(newCollected-oldCollected),
+   outstanding:(Number(cb.outstanding)||0)+(newOutstanding-oldOutstanding),
+   managerCommission:(Number(cb.managerCommission)||0)+(newManager-oldManager),
+   courierCommission:(Number(cb.courierCommission)||0)+(newCommission-oldCommission),
+   updatedAt:serverTimestamp()
+  });
+
+  for(const item of courierRefs){
+   const before=Number(courierSnaps[item.uid].balance)||0;
+   let change=0;
+   if(item.uid===oldCommissionCourierId)change-=oldCommission;
+   if(item.uid===newCommissionCourierId)change+=newCommission;
+   tx.update(item.ref,{balance:before+change,updatedAt:serverTimestamp()});
+  }
+ });
+}
+
+/* إعادة فتح الأوردر وإسناده من المدير */
+async function reopenAndAssignOrder(o,newCourierId){
+ if(!isAdmin)throw new Error("ADMIN_ONLY");
+ if(!newCourierId)throw new Error("CHOOSE_COURIER");
+
+ const orderRef=doc(db,"orders",o.id);
+ await runTransaction(db,async tx=>{
+  const orderSnap=await tx.get(orderRef);
+  if(!orderSnap.exists())throw new Error("ORDER_NOT_FOUND");
+  const old=orderSnap.data();
+  const companyRef=doc(db,"companyBalances",old.companyId);
+  const oldCommissionCourierId=old.commissionCourierId||(Number(old.commissionAmount)>0?old.courierId:null);
+  const oldCommission=Number(old.commissionAmount)||0;
+  const oldManager=Number(old.managerCommissionAmount??managerCommissionFor(old))||0;
+  const newCourierRef=doc(db,"courierBalances",newCourierId);
+
+  const companySnap=await tx.get(companyRef);
+  if(!companySnap.exists())throw new Error("COMPANY_BALANCE_NOT_READY");
+
+  let oldCourierSnap=null;
+  if(oldCommissionCourierId){
+   oldCourierSnap=await tx.get(doc(db,"courierBalances",oldCommissionCourierId));
+   if(!oldCourierSnap.exists())throw new Error("OLD_COURIER_BALANCE_NOT_READY");
+  }
+
+  let newCourierSnap=null;
+  if(newCourierId!==oldCommissionCourierId){
+   newCourierSnap=await tx.get(newCourierRef);
+   if(!newCourierSnap.exists())throw new Error("COURIER_BALANCE_NOT_READY");
+  }
+
+  const cb=companySnap.data();
+  const collected=Number(old.collectedAmount)||0;
+  const outstandingBefore=remainingAmount({...old,collectedAmount:collected});
+  const outstandingAfter=expectedAmount(old);
+
+  tx.update(orderRef,{
+   courierId:newCourierId,
+   status:"new",
+   closed:false,
+   collectedAmount:0,
+   commissionEarned:false,
+   commissionAmount:0,
+   commissionCourierId:null,
+   managerCommissionAmount:0,
+   updatedAt:serverTimestamp(),
+   reopenedAt:serverTimestamp(),
+   reopenedBy:currentUser.uid
+  });
+
+  tx.update(companyRef,{
+   collected:(Number(cb.collected)||0)-collected,
+   outstanding:(Number(cb.outstanding)||0)+(outstandingAfter-outstandingBefore),
+   managerCommission:(Number(cb.managerCommission)||0)-oldManager,
+   courierCommission:(Number(cb.courierCommission)||0)-oldCommission,
+   updatedAt:serverTimestamp()
+  });
+
+  if(oldCommissionCourierId&&oldCommission>0){
+   const oldBalance=Number(oldCourierSnap.data().balance)||0;
+   tx.update(doc(db,"courierBalances",oldCommissionCourierId),{
+    balance:oldBalance-oldCommission,updatedAt:serverTimestamp()
+   });
+  }
+ });
+}
+
+/* الإحصائيات */
+function renderStats(){
+ const delivered=allOrders.filter(o=>o.status==="delivered").length;
+ const returned=allOrders.filter(o=>isReturnStatus(o.status)).length;
+ const supply=allOrders.reduce((s,o)=>s+(Number(o.collectedAmount)||0),0);
+ const expected=allOrders.reduce((s,o)=>s+remainingAmount(o),0);
+ const commission=allOrders.reduce((s,o)=>s+commissionFor(o),0);
+ const manager=allOrders.reduce((s,o)=>s+managerCommissionFor(o),0);
+ el("total").textContent=allOrders.length;
+ el("delivered").textContent=delivered;
+ el("returnedCount").textContent=returned;
+ el("supply").textContent=money(supply);
+ el("expectedSupply").textContent=money(expected);
+ el("commissionTotal").textContent=money(commission);
+ if(isAdmin)el("managerCommission").textContent=money(manager);
+ else el("mySalary").textContent=money(courierBalances[currentUser.uid]?.balance||0);
+}
+
+/* حسابات الشركات */
+function renderCompanyAccounts(){
+ const root=el("companyAccounts");
+ if(!root||!isAdmin)return;
+ root.innerHTML="";
+ Object.entries(companies).forEach(([id,c])=>{
+  const b=companyBalances[id]||{};
+  const orders=allOrders.filter(o=>o.companyId===id);
+  const eligible=orders.filter(o=>isCommissionStatus(o.status));
+  const currentCommission=eligible.length*COMMISSION_PER_ORDER;
+  const currentManager=eligible.reduce((s,o)=>s+managerCommissionFor(o),0);
+  const card=document.createElement("div");card.className="company-card";
+  const title=document.createElement("h3");title.textContent=c.name;card.appendChild(title);
+  const lines=[
+   ["عدد الأوردرات المحفوظ",b.orderCount||0],
+   ["إجمالي المستحق المتبقي",money(b.outstanding||0)],
+   ["إجمالي التحصيل المحفوظ",money(b.collected||0)],
+   ["إجمالي التوريد المسجل",money(b.remitted||0)],
+   ["المتبقي من التوريد",money((Number(b.collected)||0)-(Number(b.remitted)||0))],
+   ["عمولة المناديب المحفوظة",money(b.courierCommission||0)],
+   ["عمولتك كمدير المحفوظة",money(b.managerCommission||0)],
+   ["عمولات الأوردرات الحالية",money(currentCommission)],
+   ["عمولتك الحالية من الأوردرات",money(currentManager)]
+  ];
+  lines.forEach(([label,value])=>{
+   const p=document.createElement("p");p.textContent=label+": ";
+   const strong=document.createElement("strong");strong.textContent=value;p.appendChild(strong);card.appendChild(p);
+  });
+
+  const input=document.createElement("input");input.type="number";input.min="0";input.placeholder="اكتب مبلغ التوريد الجديد";
+  const supplyButton=document.createElement("button");supplyButton.textContent="تسجيل توريد للشركة";
+  supplyButton.onclick=async()=>{
+   const value=Number(input.value);
+   if(!Number.isFinite(value)||value<=0){alert("اكتب مبلغ توريد صحيح أكبر من صفر.");return;}
+   supplyButton.disabled=true;
+   try{
+    await runTransaction(db,async tx=>{
+     const ref=doc(db,"companyBalances",id);const snap=await tx.get(ref);
+     if(!snap.exists())throw new Error("COMPANY_BALANCE_NOT_READY");
+     const data=snap.data();
+     tx.update(ref,{remitted:(Number(data.remitted)||0)+value,updatedAt:serverTimestamp()});
+    });
+    await addDoc(collection(db,"companySettlements"),{companyId:id,companyName:c.name,amount:value,createdAt:serverTimestamp(),createdBy:currentUser.uid});
+    input.value="";message("companyMessage","تم تسجيل التوريد لشركة "+c.name,"success");
+   }catch(e){message("companyMessage","تعذر تسجيل التوريد: "+(e.code||e.message));}
+   finally{supplyButton.disabled=false;}
+  };
+  card.append(input,supplyButton);
+
+  const resetButton=document.createElement("button");resetButton.className="danger";resetButton.textContent="تصفير حساب الشركة بالكامل";
+  resetButton.onclick=async()=>{
+   if(!confirm("سيتم حذف أوردرات "+c.name+" وتوريداتها وتصفير رصيد الشركة. هل تريد المتابعة؟"))return;
+   if(prompt("اكتب اسم الشركة للتأكيد:")!==c.name){alert("تم إلغاء العملية.");return;}
+   resetButton.disabled=true;
+   try{
+    const [ordersSnap,settlementsSnap]=await Promise.all([
+     getDocs(query(collection(db,"orders"),where("companyId","==",id))),
+     getDocs(query(collection(db,"companySettlements"),where("companyId","==",id)))
+    ]);
+    const docs=[...ordersSnap.docs,...settlementsSnap.docs];
+    for(let i=0;i<docs.length;i+=450){
+     const batch=writeBatch(db);docs.slice(i,i+450).forEach(d=>batch.delete(d.ref));await batch.commit();
+    }
+    await setDoc(doc(db,"companyBalances",id),{
+     companyId:id,companyName:c.name,orderCount:0,collected:0,outstanding:0,remitted:0,
+     managerCommission:0,courierCommission:0,initialized:true,resetAt:serverTimestamp(),resetBy:currentUser.uid
+    });
+    message("companyMessage","تم تصفير حساب شركة "+c.name+" بنجاح.","success");
+   }catch(e){alert("تعذر إكمال التصفير: "+(e.code||e.message));}
+   finally{resetButton.disabled=false;}
+  };
+  card.appendChild(resetButton);root.appendChild(card);
+ });
+}
+
+/* فلترة الطلبات */
+function showCourierOrders(uid,status,label){
+ selectedCourierFilter={uid,status};
+ el("orderFilterPanel").classList.remove("hidden");
+ el("orderFilterTitle").textContent="أوردرات "+label;
+ renderOrders();el("orders").scrollIntoView({behavior:"smooth",block:"start"});
+}
+el("clearOrderFilter").onclick=()=>{
+ selectedCourierFilter=null;el("orderFilterPanel").classList.add("hidden");renderOrders();
+};
+
+/* عرض الطلبات */
+function renderOrders(){
+ const search=el("searchOrders").value.trim().toLowerCase();
+ let list=allOrders.filter(o=>{
+  const text=[o.customerName,o.phone,o.phone2,o.address,companyName(o.companyId)].join(" ").toLowerCase();
+  return text.includes(search);
+ });
+ if(selectedCourierFilter){
+  list=list.filter(o=>{
+   if(o.courierId!==selectedCourierFilter.uid)return false;
+   if(selectedCourierFilter.returnOnly)return isReturnStatus(o.status);
+   return o.status===selectedCourierFilter.status;
+  });
+ }
+  if(!isAdmin){
+  const isClosedOrder = o =>
+    o.closed === true ||
+    closedStatuses.includes(o.status || "new");
+
+  if(courierPageMode === "closed"){
+    list = list.filter(isClosedOrder);
+  }else{
+    list = list.filter(o => !isClosedOrder(o));
+  }
+}
+  if(!isAdmin && courierPageMode === "closed"){
+  const summary = el("closedSummary");
+  if(summary){
+    summary.textContent = "إجمالي الأوردرات المغلقة: " + list.length;
+  }
+}
+ const root=el("orders");root.innerHTML="";
+ if(!list.length){root.textContent="لا توجد طلبات مطابقة.";return;}
+
+ list.forEach(o=>{
+  const currentStatus=o.status||"new";
+  const closed=o.closed===true||closedStatuses.includes(currentStatus);
+  const box=document.createElement("div");box.className="order";
+  if(closed)box.classList.add("closed");
+  if(currentStatus==="delivered")box.classList.add("status-delivered");
+  else if(currentStatus==="in_delivery")box.classList.add("status-in_delivery");
+  else if(currentStatus==="new")box.classList.add("status-new");
+  else box.classList.add("status-other");
+
+  const title=document.createElement("h3");title.textContent=o.customerName||"عميل";
+  const company=document.createElement("p");company.className="green";company.textContent="الشركة: "+companyName(o.companyId);
+  const phone=document.createElement("div");
+  const contactMessage="السلام عليكم، مع حضرتك مندوب التوصيل. أنا بتواصل مع حضرتك بخصوص طلبك، وياريت تأكدلي إنك متاح للاستلام. شكرًا لحضرتك.";
+
+  function addContact(number,label){
+   if(!number)return;
+   const line=document.createElement("div");line.className="courier-card";
+   const phoneTitle=document.createElement("p");phoneTitle.textContent=label+": "+number;
+   const actions=document.createElement("div");actions.className="contact-actions";
+   const digits=normalizePhone(number);let wa=digits;
+   if(digits.startsWith("0"))wa="20"+digits.slice(1);
+   else if(digits.startsWith("1")&&digits.length===10)wa="20"+digits;
+   const call=document.createElement("button");call.className="call-btn";call.textContent="📞 اتصال";call.onclick=()=>window.location.href="tel:"+digits;
+   const whatsapp=document.createElement("button");whatsapp.className="wa-btn";whatsapp.textContent="واتساب";whatsapp.onclick=()=>window.open("https://wa.me/"+wa+"?text="+encodeURIComponent(contactMessage),"_blank");
+   const sms=document.createElement("button");sms.className="sms-btn";sms.textContent="SMS";sms.onclick=()=>window.location.href="sms:"+digits+"?body="+encodeURIComponent(contactMessage);
+   actions.append(call,whatsapp,sms);line.append(phoneTitle,actions);phone.appendChild(line);
+  }
+  addContact(o.phone,"الهاتف الأول");addContact(o.phone2,"الهاتف الثاني");
+  if(!o.phone&&!o.phone2)phone.textContent="لا يوجد رقم هاتف مسجل.";
+
+  const address=document.createElement("p");address.textContent="العنوان: "+(o.address||"");
+  const amount=document.createElement("p");amount.textContent="مبلغ الأوردر: "+money(o.amount);
+  const shipping=document.createElement("p");shipping.textContent="مبلغ الشحن: "+money(o.shippingFee);
+  const extra=document.createElement("p");extra.textContent="مبالغ إضافية: "+money(o.extraAmount);
+  const expected=document.createElement("p");expected.className="green";expected.textContent="إجمالي المطلوب من العميل: "+money(expectedAmount(o));
+  const collectedInfo=document.createElement("p");collectedInfo.className="green";collectedInfo.textContent="المبلغ المحصل: "+money(o.collectedAmount);
+  const remainingInfo=document.createElement("p");remainingInfo.textContent="المستحق المتبقي: "+money(remainingAmount(o));
+  const courier=allCouriers.find(c=>c.uid===o.courierId);
+  const courierLine=document.createElement("p");courierLine.textContent="المندوب: "+(courier?.name||o.courierId||"غير محدد");
+  const status=document.createElement("p");status.textContent="الحالة الحالية: "+statusLabel(currentStatus);
+  const returnInfo=document.createElement("p");returnInfo.className="green";
+  returnInfo.textContent="حالة المرتجع: "+(isReturnStatus(currentStatus)?"تُحسب شحنة مرتجع على المندوب":"لا تُحسب مرتجعًا حاليًا");
+  const commission=document.createElement("p");commission.className="green";
+  commission.textContent="عمولة المندوب الحالية: "+money(commissionFor(o));
+
+  box.append(title);
+  if(isAdmin)box.appendChild(company);
+  box.append(phone,address,amount,shipping,extra,expected,collectedInfo,remainingInfo,courierLine,status,returnInfo,commission);
+
+  if(isAdmin){
+   const managerFee=document.createElement("p");
+   managerFee.textContent="عمولتك كمدير الحالية: "+money(managerCommissionFor(o));
+   box.appendChild(managerFee);
+
+   const collectedLabel=document.createElement("label");collectedLabel.textContent="مبلغ التحصيل الذي استلمته فعليًا من العميل";
+   const collected=document.createElement("input");collected.type="number";collected.min="0";collected.step="0.01";
+   collected.placeholder="اكتب مبلغ التحصيل الفعلي";collected.value=o.collectedAmount==null?"":String(o.collectedAmount);
+
+   const select=document.createElement("select");
+   statuses.forEach(([value,label])=>{const op=document.createElement("option");op.value=value;op.textContent=label;op.selected=currentStatus===value;select.appendChild(op);});
+
+   function updateCollectionVisibility(){
+    const manual=["partial","refused"].includes(select.value);
+    collected.classList.toggle("hidden",!manual);collectedLabel.classList.toggle("hidden",!manual);
+    if(select.value==="delivered")collected.value=String(expectedAmount(o));
+    else if(select.value!=="partial"&&select.value!=="refused")collected.value="0";
+    else if(select.value==="partial")collected.placeholder="اكتب المبلغ الذي تم تحصيله جزئيًا";
+    else collected.placeholder="اكتب المبلغ الذي دفعه العميل عند الرفض";
+   }
+   select.addEventListener("change",updateCollectionVisibility);updateCollectionVisibility();
+
+   const save=document.createElement("button");save.textContent="حفظ الحالة والتحصيل";
+   save.onclick=async()=>{
+    const next=select.value;let collectedValue=0;
+    if(next==="delivered")collectedValue=expectedAmount(o);
+    else if(next==="partial"||next==="refused"){
+     if(collected.value.trim()===""){alert("اكتب مبلغ التحصيل الفعلي.");return;}
+     collectedValue=Number(collected.value);
+     if(!Number.isFinite(collectedValue)||collectedValue<0){alert("اكتب مبلغًا صحيحًا.");return;}
+     if(collectedValue>expectedAmount(o)&&!confirm("المبلغ أكبر من إجمالي المطلوب. هل تريد الحفظ؟"))return;
+    }
+    save.disabled=true;save.textContent="جاري الحفظ...";
+    try{await saveOrderStatus(o,next,collectedValue,"admin");}
+    catch(e){alert("تعذر الحفظ: "+(e.code||e.message));}
+    finally{save.disabled=false;save.textContent="حفظ الحالة والتحصيل";}
+   };
+   box.append(collectedLabel,collected,select,save);
+
+   if(closed){
+    const lock=document.createElement("p");lock.className="muted";lock.textContent="🔒 هذا الطلب مغلق حاليًا";
+    box.appendChild(lock);
+   }
+
+   const assignLabel=document.createElement("label");assignLabel.textContent="إسناد الأوردر إلى مندوب";
+   const assignSelect=document.createElement("select");
+   allCouriers.filter(c=>c.uid).forEach(c=>{
+    const op=document.createElement("option");op.value=c.uid;
+    op.textContent=(c.name||"مندوب")+" - "+(c.phone||"");
+    op.selected=c.uid===o.courierId;assignSelect.appendChild(op);
+   });
+   const reopen=document.createElement("button");reopen.className="secondary";
+   reopen.textContent="إعادة فتح الأوردر وإسناده";
+   reopen.onclick=async()=>{
+    if(!assignSelect.value){alert("اختر المندوب أولًا.");return;}
+    if(!confirm("سيتم فتح الأوردر من جديد وإسناده للمندوب المختار. وإذا كانت عليه عمولة قديمة فسيتم خصمها من رصيد المندوب السابق مرة واحدة. هل تريد المتابعة؟"))return;
+    reopen.disabled=true;reopen.textContent="جاري إعادة الفتح...";
+    try{
+     await reopenAndAssignOrder(o,assignSelect.value);
+     alert("تم فتح الأوردر وإسناده بنجاح.");
+    }catch(e){alert("تعذر فتح الأوردر: "+(e.code||e.message));}
+    finally{reopen.disabled=false;reopen.textContent="إعادة فتح الأوردر وإسناده";}
+   };
+   box.append(assignLabel,assignSelect,reopen);
+
+   const del=document.createElement("button");del.className="danger";del.textContent="حذف الطلب نهائيًا";
+   del.onclick=async()=>{
+    if(!confirm("حذف هذا الطلب؟ الأرصدة المحفوظة لن تتغير."))return;
+    try{await deleteDoc(doc(db,"orders",o.id));}
+    catch(e){alert("تعذر حذف الطلب: "+(e.code||e.message));}
+   };
+   box.appendChild(del);
+
+  }else{
+   if(!closed&&o.courierId===currentUser.uid){
+    const courierStatusLabel=document.createElement("label");
+    courierStatusLabel.textContent="تغيير حالة الطلب";
+    const courierStatus=document.createElement("select");
+    statuses.forEach(([value,label])=>{
+     const op=document.createElement("option");op.value=value;op.textContent=label;
+     op.selected=currentStatus===value;courierStatus.appendChild(op);
+    });
+
+    /* خانة التحصيل الفعلي للمندوب */
+    const courierCollectedLabel=document.createElement("label");
+    courierCollectedLabel.textContent="المبلغ الذي استلمته فعليًا من العميل";
+
+    const courierCollected=document.createElement("input");
+    courierCollected.type="number";
+    courierCollected.min="0";
+    courierCollected.step="0.01";
+    courierCollected.placeholder="اكتب المبلغ المحصل";
+    courierCollected.value=currentStatus==="delivered"?String(expectedAmount(o)):"0";
+
+    courierStatus.addEventListener("change",()=>{
+     if(courierStatus.value==="delivered"){
+      courierCollected.value=String(expectedAmount(o));
+     }else{
+      courierCollected.value="0";
+     }
+    });
+
+    const confirmStatus=document.createElement("button");
+    confirmStatus.textContent="تأكيد الحالة وإغلاق الأوردر";
+    confirmStatus.onclick=async()=>{
+     const next=courierStatus.value;
+     const collectedValue=Number(courierCollected.value);
+
+     if(!confirm("تأكيد حالة («"+statusLabel(next)+"»)؟ بعد التأكيد سيتم قفل الأوردر ولن تستطيع تعديله مرة أخرى إلا بعد إعادة فتحه من المدير."))return;
+
+     if(courierCollected.value.trim()===""||
+        !Number.isFinite(collectedValue)||collectedValue<0){
+      alert("اكتب مبلغ التحصيل الفعلي بشكل صحيح.");
+      return;
+     }
+
+     if(collectedValue>expectedAmount(o)){
+      if(!confirm("المبلغ أكبر من إجمالي المطلوب من العميل. هل تريد المتابعة؟"))return;
+     }
+
+     if(next==="delivered"&&collectedValue!==expectedAmount(o)){
+      if(!confirm("المبلغ المحصل لا يساوي إجمالي المطلوب. هل تريد تسجيله كما كتبته؟"))return;
+     }
+
+     confirmStatus.disabled=true;
+     confirmStatus.textContent="جاري حفظ الحالة...";
+
+     try{
+      await saveOrderStatus(o,next,collectedValue,"courier");
+      alert("تم تأكيد الحالة وإغلاق الأوردر وتسجيل التحصيل بنجاح.");
+     }catch(e){
+      const errors={
+       NOT_ASSIGNED_TO_YOU:"هذا الأوردر غير مسند إليك.",
+       ORDER_ALREADY_CLOSED:"هذا الأوردر مغلق بالفعل.",
+       ADMIN_ONLY:"غير مسموح بهذه العملية."
+      };
+      alert(errors[e.message]||("تعذر حفظ الحالة: "+(e.code||e.message)));
+     }finally{
+      confirmStatus.disabled=false;
+      confirmStatus.textContent="تأكيد الحالة وإغلاق الأوردر";
+     }
+    };
+
+    box.append(
+     courierStatusLabel,
+     courierStatus,
+     courierCollectedLabel,
+     courierCollected,
+     confirmStatus
+    );
+   }else{
+    const lock=document.createElement("p");lock.className="muted";
+    lock.textContent="🔒 هذا الطلب مغلق. لا يمكن تعديل حالته إلا بعد إعادة فتحه من المدير.";
+    box.appendChild(lock);
+   }
+  }
+const content=document.createElement("div");
+content.className="order-content";
+
+while(box.firstChild){
+  content.appendChild(box.firstChild);
+}
+
+const toggle=document.createElement("button");
+toggle.type="button";
+toggle.className="order-toggle";
+toggle.textContent="عرض المزيد";
+
+toggle.onclick=()=>{
+  const expanded=content.classList.toggle("expanded");
+  toggle.textContent=expanded?"إخفاء التفاصيل":"عرض المزيد";
+};
+
+box.append(content,toggle);
+root.appendChild(box); });
+}
+el("searchOrders").addEventListener("input",renderOrders);
+
+/* حسابات المناديب */
+function renderCourierAccounts(){
+ const root=el("courierAccounts");if(!root||!isAdmin)return;
+ root.innerHTML="";
+ if(!allCouriers.length){root.textContent="لم تتم إضافة مناديب بعد.";return;}
+
+ allCouriers.forEach(c=>{
+  const orders=allOrders.filter(o=>o.courierId===c.uid);
+  const delivered=orders.filter(o=>o.status==="delivered").length;
+  const partial=orders.filter(o=>o.status==="partial").length;
+  const refusedNoPayment=orders.filter(o=>o.status==="refused_no_payment").length;
+  const refusedPaid=orders.filter(o=>o.status==="refused").length;
+  const escaped=orders.filter(o=>o.status==="escaped").length;
+  const returned=orders.filter(o=>isReturnStatus(o.status)).length;
+  const supply=orders.reduce((s,o)=>s+(Number(o.collectedAmount)||0),0);
+  const expected=orders.reduce((s,o)=>s+remainingAmount(o),0);
+  const commission=orders.reduce((s,o)=>s+commissionFor(o),0);
+  const savedBalance=Number(courierBalances[c.uid]?.balance)||0;
+
+  const card=document.createElement("div");card.className="courier-card";
+  const title=document.createElement("h3");title.textContent=c.name||"مندوب";
+  const phone=document.createElement("p");phone.textContent="الهاتف: "+(c.phone||"");
+  const email=document.createElement("p");email.textContent="البريد: "+(c.email||"غير مسجل");
+  const count=document.createElement("p");count.textContent="عدد الطلبات الحالية: "+orders.length;
+  const salaryBox=document.createElement("div");salaryBox.className="salary-box";salaryBox.textContent="رصيد المرتب المحفوظ";
+  const salaryValue=document.createElement("strong");salaryValue.textContent=money(savedBalance);salaryBox.appendChild(salaryValue);
+
+  const stats=document.createElement("div");stats.className="courier-stats";
+  const items=[
+   ["التسليم الكامل",delivered,"delivered"],
+   ["التسليم الجزئي",partial,"partial"],
+   ["الرفض",refusedNoPayment,"refused_no_payment"],
+   ["الرفض مع دفع",refusedPaid,"refused"],
+   ["التهرب بعد التنسيق والذهاب",escaped,"escaped"],
+   ["شحنات المرتجع الحالية",returned,"RETURN"],
+   ["العمولات الحالية",money(commission),null]
+  ];
+  items.forEach(([label,value,statusCode])=>{
+   const item=document.createElement("div");item.className=statusCode?"click-stat":"";
+   item.textContent=label;const strong=document.createElement("strong");strong.textContent=value;item.appendChild(strong);
+   if(statusCode){
+    item.onclick=()=>{
+     if(statusCode==="RETURN"){
+      selectedCourierFilter={uid:c.uid,returnOnly:true};
+      el("orderFilterPanel").classList.remove("hidden");
+      el("orderFilterTitle").textContent="شحنات المرتجع - "+c.name;
+      renderOrders();el("orders").scrollIntoView({behavior:"smooth",block:"start"});
+     }else showCourierOrders(c.uid,statusCode,label+" - "+c.name);
+    };
+   }
+   stats.appendChild(item);
+  });
+
+  const total=document.createElement("p");total.textContent="إجمالي التوريد للأوردرات الحالية: "+money(supply);
+  const expectedLine=document.createElement("p");expectedLine.textContent="المستحق المتبقي للأوردرات الحالية: "+money(expected);
+  const fee=document.createElement("p");fee.className="green";fee.textContent="العمولة الحالية للأوردرات: "+money(commission);
+
+  const resetSalary=document.createElement("button");resetSalary.className="secondary";
+  resetSalary.textContent="تصفير المرتب / تصفية حساب المندوب";
+  resetSalary.onclick=async()=>{
+   if(!confirm("سيتم تصفير الرصيد المحفوظ فقط دون حذف الأوردرات. هل تريد المتابعة؟"))return;
+   resetSalary.disabled=true;
+   try{
+    await setDoc(doc(db,"courierBalances",c.uid),{
+     courierId:c.uid,courierName:c.name||"",balance:0,
+     initialized:true,resetAt:serverTimestamp(),resetBy:currentUser.uid
+    });
+    alert("تم تصفير رصيد المندوب المحفوظ.");
+   }catch(e){alert("تعذر تصفير المرتب: "+(e.code||e.message));}
+   finally{resetSalary.disabled=false;}
+  };
+
+  const deleteOrders=document.createElement("button");deleteOrders.className="danger";
+  deleteOrders.textContent="حذف جميع أوردرات هذا المندوب";
+  deleteOrders.onclick=async()=>{
+   if(!confirm("سيتم حذف جميع أوردرات المندوب دون خصم رصيده المحفوظ. هل تريد المتابعة؟"))return;
+   if(prompt("اكتب كلمة حذف للتأكيد:")!=="حذف"){alert("تم إلغاء العملية.");return;}
+   deleteOrders.disabled=true;
+   try{
+    const snap=await getDocs(query(collection(db,"orders"),where("courierId","==",c.uid)));
+    for(let i=0;i<snap.docs.length;i+=450){
+     const batch=writeBatch(db);snap.docs.slice(i,i+450).forEach(d=>batch.delete(d.ref));await batch.commit();
+    }
+    alert("تم حذف "+snap.size+" أوردر. رصيد المندوب لم يتغير.");
+   }catch(e){alert("تعذر الحذف: "+(e.code||e.message));}
+   finally{deleteOrders.disabled=false;}
+  };
+
+  const deleteButton=document.createElement("button");deleteButton.className="danger";deleteButton.textContent="حذف المندوب";
+  deleteButton.onclick=async()=>{
+   if(!confirm("حذف المندوب من القائمة؟ ستظل أوردراته ورصيده محفوظين."))return;
+   try{await deleteDoc(doc(db,"couriers",c.id));alert("تم حذف المندوب من القائمة.");}
+   catch(e){alert("تعذر حذف المندوب: "+(e.code||e.message));}
+  };
+
+  card.append(title,phone,email,count,salaryBox,stats,total,expectedLine,fee,resetSalary,deleteOrders,deleteButton);
+  root.appendChild(card);
+ });
+}
+
+/* إضافة طلب جديد */
+el("addOrder").onclick=async()=>{
+ if(!isAdmin)return;
+ const customerName=el("customer").value.trim();
+ const phone=el("phone").value.trim();
+ const phone2=el("phone2").value.trim();
+ const address=el("address").value.trim();
+ const amount=Number(el("amount").value);
+ const shippingFee=Number(el("shippingFee").value)||0;
+ const extraAmount=Number(el("extraAmount").value)||0;
+ const courierId=el("courierSelect").value;
+ const companyId=el("companySelect").value;
+
+ if(!customerName||!phone||!address||!courierId||!companyId||
+  el("amount").value===""||!Number.isFinite(amount)||amount<0||shippingFee<0||extraAmount<0){
+  message("addMessage","أكمل البيانات المطلوبة واكتب مبالغ صحيحة.");return;
+ }
+ el("addOrder").disabled=true;
+ try{
+  const companyRef=doc(db,"companyBalances",companyId);
+  const courierRef=doc(db,"courierBalances",courierId);
+  const orderRef=doc(collection(db,"orders"));
+  await runTransaction(db,async tx=>{
+   const companySnap=await tx.get(companyRef);
+   const courierSnap=await tx.get(courierRef);
+   if(!companySnap.exists())throw new Error("COMPANY_BALANCE_NOT_READY");
+   if(!courierSnap.exists())throw new Error("COURIER_BALANCE_NOT_READY");
+   const cb=companySnap.data();
+   tx.set(orderRef,{
+    customerName,phone,phone2,address,amount,shippingFee,extraAmount,
+    expectedAmount:amount+shippingFee+extraAmount,
+    courierId,companyId,companyName:companies[companyId].name,
+    companyRate:companies[companyId].rate,
+    status:"new",closed:false,collectedAmount:0,
+    commissionEarned:false,commissionAmount:0,
+    commissionCourierId:null,managerCommissionAmount:0,
+    createdAt:serverTimestamp()
+   });
+   tx.update(companyRef,{
+    orderCount:(Number(cb.orderCount)||0)+1,
+    outstanding:(Number(cb.outstanding)||0)+amount+shippingFee+extraAmount,
+    updatedAt:serverTimestamp()
+   });
+  });
+  message("addMessage","تم حفظ الطلب وربطه بالشركة والمندوب بنجاح.","success");
+  ["customer","phone","phone2","address","amount","shippingFee","extraAmount"].forEach(x=>el(x).value="");
+  el("courierSelect").value="";el("companySelect").value="";
+  updateNewOrderTotal();updateCompanyPreview();
+ }catch(e){
+  const known={
+   "COMPANY_BALANCE_NOT_READY":"حساب الشركة لم يجهز بعد. حدّث الصفحة بعد تحميل الأرصدة.",
+   "COURIER_BALANCE_NOT_READY":"حساب المندوب لم يجهز بعد. حدّث الصفحة بعد تحميل الأرصدة."
+  };
+  message("addMessage",known[e.message]||("تعذر حفظ الطلب: "+(e.code||e.message)));
+ }finally{el("addOrder").disabled=false;}
+};
+</script>
+</div>
